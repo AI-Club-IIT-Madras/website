@@ -49,6 +49,10 @@
       "href": "/achievements/"
     },
     {
+      "label": "Research",
+      "href": "/research/"
+    },
+    {
       "label": "Blogs",
       "href": "/blog/"
     },
@@ -58,6 +62,7 @@
     },
     {
       "label": "Recruitment 26-27",
+      "hidden": true,
       "children": [
         {
           "label": "DC Recruitment",
@@ -104,6 +109,7 @@
     "scrollToEvents": "Scroll to Events",
     "allBlogs": "See all blogs",
     "allAchievements": "See all achievements",
+    "allResearch": "See all research",
     "allProjects": "Explore projects",
     "readArticle": "Read article",
     "resources": "Resources",
@@ -113,7 +119,6 @@
     "viewProject": "View Project",
     "meetTeam": "Meet the team",
     "backProjects": "Back to projects",
-    "research": "Research",
     "patents": "Patents",
     "hackathons": "Hackathons",
     "explore": "Explore",
@@ -135,7 +140,7 @@
     "missingLink": "TODO: Article link",
     "missingProjectLink": "TODO: Project link",
     "missingImage": "TODO: Event image",
-    "publications": "Blogs,Papers & Publications",
+    "publications": "Publications",
     "comingSoon": "Coming soon …",
     "missingPublications": "TODO: Add verified publications.",
     "teamLabel": "Project team",
@@ -149,7 +154,10 @@
     "members": "Members",
     "backHome": "Back to home",
     "notFound": "Page not found",
-    "notFoundDescription": "This page may have moved. Explore the site using the navigation above."
+    "notFoundDescription": "This page may have moved. Explore the site using the navigation above.",
+    "preprints": "Pre-Prints",
+    "research": "Research",
+    "projectPublications": "Blogs,Papers & Publications"
   },
   "contact": {
     "endpoint": "https://formsubmit.co/aiclubcfi@smail.iitm.ac.in",

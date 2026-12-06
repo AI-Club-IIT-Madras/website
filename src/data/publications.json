@@ -1,0 +1,51 @@
+{
+  "preprints": [
+    {
+      "title": "Generalizable Probes for Detecting Factual Correctness in LLMs",
+      "description": "arXiv preprint",
+      "url": "https://arxiv.org/abs/2611.39659",
+      "addedDate": "2026-12-06",
+      "submittedDate": "2026-11-29"
+    },
+    {
+      "title": "VERITAS: Verification and Explanation of Realness in Images for Transparency in AI Systems",
+      "description": "arXiv preprint",
+      "url": "https://arxiv.org/abs/2507.05146",
+      "addedDate": "2026-10-03",
+      "submittedDate": "2025-07-07"
+    },
+    {
+      "title": "Fine-Grained control over Music Generation with Activation Steering",
+      "description": "arXiv preprint",
+      "url": "https://arxiv.org/abs/2506.10225",
+      "addedDate": "2026-10-03",
+      "submittedDate": "2025-06-11"
+    },
+    {
+      "title": "RE-GAINS & EnChAnT: Intelligent Tool Manipulation Systems For Enhanced Query Responses",
+      "description": "arXiv preprint",
+      "url": "https://arxiv.org/abs/2401.15724",
+      "addedDate": "2026-10-03",
+      "submittedDate": "2024-01-28"
+    }
+  ],
+  "articles": [
+    {
+      "title": "Enhancing Financial RAG with Agentic AI and Multi-HyDE: A Novel Approach to Knowledge Retrieval and Hallucination Reduction",
+      "description": "Proceedings of The 10th Workshop on Financial Technology and Natural Language Processing",
+      "url": "https://aclanthology.org/2025.finnlp-2.3/"
+    },
+    {
+      "title": "Gradient-based regularization for inverse airfoil design",
+      "description": "Research Article, American Institute of Physics (Physics of Fluids 37)",
+      "url": "https://doi.org/10.1063/5.0293320"
+    }
+  ],
+  "patents": [
+    {
+      "title": "Query Management Systems For Large Language Models (LLMS)",
+      "description": "The Patent Office, Government of India",
+      "url": "https://drive.google.com/file/d/111XMpLDOOjZ-AwlnRem3xKlFiX_Xc3nr/view?usp=sharing"
+    }
+  ]
+}

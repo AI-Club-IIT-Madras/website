@@ -1226,40 +1226,37 @@
     min-height: 44px;
     font-size: 11px;
   }
-  .research-list {
+  .publication-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
     margin-top: 32px;
   }
-  .home-achievement-layout {
+  .home-research-layout {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
   }
-  .home-achievement-panel {
+  .home-preview-panel {
     padding: 32px;
   }
-  .home-achievement-panel > h3 {
+  .home-preview-panel > h3 {
     font-size: clamp(27px, 3vw, 38px);
     margin-bottom: 16px;
   }
-  .home-research-list,
-  .home-award-list {
+  .home-publications-list {
     list-style: none;
     margin: 0;
     padding: 0;
   }
-  .home-research-list li,
-  .home-award-list li {
+  .home-publications-list li {
     border-top: 1px solid var(--border);
     padding-block: 20px;
   }
-  .home-research-list li:last-child,
-  .home-award-list li:last-child {
+  .home-publications-list li:last-child {
     padding-bottom: 0;
   }
-  .home-research-list a {
+  .home-publications-list a {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
@@ -1268,41 +1265,22 @@
       500 18px/1.35 "Instrument Sans",
       sans-serif;
   }
-  .home-research-list a:hover {
+  .home-publications-list a:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
   }
-  .home-research-list p {
+  .home-publications-list p {
     margin-top: 10px;
     color: #aaa;
     font-size: 13px;
   }
-  .home-award-list li {
-    display: grid;
-    grid-template-columns: 112px minmax(0, 1fr);
-    align-items: center;
-    gap: 20px;
-  }
-  .home-award-list img {
-    width: 112px;
-    height: 84px;
-    border-radius: 8px;
-    object-fit: cover;
-  }
-  .home-award-list h4 {
-    font-size: 18px;
-    line-height: 1.35;
-  }
-  .home-award-list .hackathon-result {
-    margin-top: 8px;
-  }
-  .research-card {
+  .publication-card {
     padding: 30px;
   }
-  .research-card h3 {
+  .publication-card h3 {
     font-size: 24px;
   }
-  .research-card p {
+  .publication-card p {
     color: #aaa;
     font-size: 13px;
     margin-block: 18px;
@@ -1849,7 +1827,7 @@
     padding: 10px 18px;
   }
   .project-grid,
-  .research-list {
+  .publication-list {
     grid-template-columns: 1fr;
   }
   .project-content {
@@ -1948,10 +1926,10 @@
     grid-template-columns: 1fr;
     gap: 18px;
   }
-  .home-achievement-layout {
+  .home-research-layout {
     grid-template-columns: 1fr;
   }
-  .home-achievement-panel {
+  .home-preview-panel {
     padding: 24px;
   }
   .hackathon-card-body {
@@ -1960,10 +1938,10 @@
   .hackathon-card h3 {
     font-size: 22px;
   }
-  .research-card {
+  .publication-card {
     padding: 24px;
   }
-  .research-card h3 {
+  .publication-card h3 {
     font-size: 22px;
   }
   .document-preview iframe {

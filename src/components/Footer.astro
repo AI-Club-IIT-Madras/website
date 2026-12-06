@@ -26,7 +26,7 @@ import Arrow from "./Arrow.astro";
       <nav aria-label="Footer navigation">
         <h2>{site.labels.explore}</h2>
         {site.navigation
-          .filter((item) => item.label !== "Contact")
+          .filter((item) => !item.hidden && item.label !== "Contact")
           .map((item) => (
             <a href={localUrl(item.href || item.children![0].href)}>
               {item.label}

@@ -1,7 +1,18 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import { localUrl } from "../lib/urls";
-import recruitment from "../data/recruitment.json";
+import Layout from "../../layouts/Layout.astro";
+import { localUrl } from "../../lib/urls";
+import recruitment from "../../data/recruitment.json";
+import site from "../../data/site.json";
+
+export function getStaticPaths() {
+  const recruitmentTab = site.navigation.find((item) =>
+    item.children?.some((child) => child.href === "/recruitment/"),
+  );
+
+  return import.meta.env.DEV || recruitmentTab?.hidden === false
+    ? [{ params: { path: undefined } }]
+    : [];
+}
 
 const linkIsReady = (url: string | null): url is string =>
   typeof url === "string" && /^(https?:\/\/|mailto:)/.test(url);

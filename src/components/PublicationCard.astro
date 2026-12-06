@@ -1,17 +1,16 @@
 ---
-import type achievements from "../data/achievements.json";
 import site from "../data/site.json";
 import Arrow from "./Arrow.astro";
 
 interface Props {
-  item: (typeof achievements)["publications"][number];
+  item: { title: string; description: string; url: string };
   reveal?: boolean;
 }
 
 const { item, reveal = false } = Astro.props;
 ---
 
-<article class="research-card card" data-reveal={reveal ? "row" : undefined}>
+<article class="publication-card card" data-reveal={reveal ? "row" : undefined}>
   <h3>
     <a href={item.url} target="_blank" rel="noopener noreferrer">
       {item.title}

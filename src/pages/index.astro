@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import EventCard from "../components/EventCard.astro";
 import BlogCard from "../components/BlogCard.astro";
+import HackathonCard from "../components/HackathonCard.astro";
 import Partners from "../components/Partners.astro";
 import Contact from "../components/Contact.astro";
 import Arrow from "../components/Arrow.astro";
@@ -9,15 +10,25 @@ import site from "../data/site.json";
 import events from "../data/events.json";
 import blogs from "../data/blogs.json";
 import achievements from "../data/achievements.json";
+import publications from "../data/publications.json";
 import { newestPublished, partitionEvents } from "../lib/content.mjs";
 import { localUrl } from "../lib/urls";
 const { upcoming, past } = partitionEvents(events);
 const upcomingEvent = upcoming[0];
-const recentEvents = past.filter(event => event.date).slice(0, 3);
+const recentEvents = past.filter((event) => event.date).slice(0, 3);
 const recentBlogs = newestPublished(blogs).slice(0, 3);
-const featuredResearch = achievements.publications
-  .filter((item) => item.category === "Research")
-  .slice(0, 3);
+const researchPreviews = [
+  {
+    title: site.labels.preprints,
+    items: publications.preprints
+      .toSorted((a, b) => b.submittedDate.localeCompare(a.submittedDate))
+      .slice(0, 3),
+  },
+  {
+    title: site.labels.publications,
+    items: publications.articles.slice(0, 3),
+  },
+];
 const featuredHackathons = achievements.hackathons.slice(0, 3);
 ---
 
@@ -82,7 +93,37 @@ const featuredHackathons = achievements.hackathons.slice(0, 3);
       ))}
     </div>
   </section>
-  <section class="section shell home-achievements" id="achievements">
+  <section class="section shell" id="research">
+    <div class="section-head" data-reveal="right">
+      <h2 class="section-title">{site.labels.research}</h2>
+      <a class="text-link" href={localUrl("/research/")}>
+        {site.labels.allResearch}
+        <Arrow />
+      </a>
+    </div>
+    <div class="home-research-layout">
+      {researchPreviews.map(({ title, items }, index) => (
+        <section
+          class="home-preview-panel card"
+          data-reveal={index ? "right" : "left"}
+        >
+          <h3>{title}</h3>
+          <ul class="home-publications-list">
+            {items.map((item) => (
+              <li>
+                <a href={item.url} target="_blank" rel="noopener noreferrer">
+                  {item.title}
+                  <Arrow diagonal />
+                </a>
+                <p>{item.description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+  <section class="section shell" id="achievements">
     <div class="section-head" data-reveal="right">
       <h2 class="section-title">{site.labels.achievements}</h2>
       <a class="text-link" href={localUrl("/achievements/")}>
@@ -90,46 +131,39 @@ const featuredHackathons = achievements.hackathons.slice(0, 3);
         <Arrow />
       </a>
     </div>
-    <div class="home-achievement-layout">
-      <section class="home-achievement-panel card" data-reveal="left">
-        <h3>{site.labels.research}</h3>
-        <ul class="home-research-list">
-          {featuredResearch.map((item) => (
-            <li>
-              <a href={item.url} target="_blank" rel="noopener noreferrer">
-                {item.title}
-                <Arrow diagonal />
-              </a>
-              <p>{item.description}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section class="home-achievement-panel card" data-reveal="right">
-        <h3>{site.labels.hackathons}</h3>
-        <ul class="home-award-list">
-          {featuredHackathons.map((item) => (
-            <li>
-              <img
-                src={localUrl(item.image)}
-                alt=""
-                width="112"
-                height="84"
-                loading="lazy"
-                decoding="async"
-              />
-              <div>
-                <h4>{item.title}</h4>
-                <p class:list={["hackathon-result", item.result.toLowerCase()]}>
-                  {item.result}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
+    <div class="hackathon-grid home-achievements-grid">
+      {featuredHackathons.map((item) => (
+        <HackathonCard item={item} reveal />
+      ))}
     </div>
   </section>
   <Partners reveal="left" />
   <Contact reveal="right" />
 </Layout>
+
+<style>
+  .home-achievements-grid {
+    gap: 20px;
+    margin-top: 0;
+  }
+
+  .home-achievements-grid :global(.hackathon-image) {
+    aspect-ratio: 2.4 / 1;
+  }
+
+  .home-achievements-grid :global(.hackathon-card-body) {
+    min-height: 104px;
+    padding: 14px 16px;
+  }
+
+  .home-achievements-grid :global(.hackathon-card h3) {
+    max-width: 24ch;
+    font-size: clamp(17px, 1.7vw, 20px);
+  }
+
+  @media (min-width: 810px) {
+    .home-achievements-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

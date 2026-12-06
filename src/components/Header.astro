@@ -38,37 +38,39 @@ const active = (href: string) =>
       </svg>
     </button>
     <nav id="main-nav" aria-label="Main navigation">
-      {site.navigation.map((item) =>
-        item.children ? (
-          <details class="nav-dropdown">
-            <summary
-              class:list={[
-                { active: item.children.some((child) => active(child.href)) },
-              ]}
+      {site.navigation
+        .filter((item) => !item.hidden)
+        .map((item) =>
+          item.children ? (
+            <details class="nav-dropdown">
+              <summary
+                class:list={[
+                  { active: item.children.some((child) => active(child.href)) },
+                ]}
+              >
+                {item.label}
+                <span aria-hidden="true">⌄</span>
+              </summary>
+              <div class="dropdown-panel">
+                {item.children.map((child) => (
+                  <a
+                    href={localUrl(child.href)}
+                    aria-current={active(child.href) ? "page" : undefined}
+                  >
+                    {child.label}
+                  </a>
+                ))}
+              </div>
+            </details>
+          ) : (
+            <a
+              href={localUrl(item.href!)}
+              aria-current={active(item.href!) ? "page" : undefined}
             >
               {item.label}
-              <span aria-hidden="true">⌄</span>
-            </summary>
-            <div class="dropdown-panel">
-              {item.children.map((child) => (
-                <a
-                  href={localUrl(child.href)}
-                  aria-current={active(child.href) ? "page" : undefined}
-                >
-                  {child.label}
-                </a>
-              ))}
-            </div>
-          </details>
-        ) : (
-          <a
-            href={localUrl(item.href!)}
-            aria-current={active(item.href!) ? "page" : undefined}
-          >
-            {item.label}
-          </a>
-        ),
-      )}
+            </a>
+          ),
+        )}
     </nav>
   </div>
 </header>
