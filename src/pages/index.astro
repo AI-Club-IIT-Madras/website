@@ -17,16 +17,21 @@ const { upcoming, past } = partitionEvents(events);
 const upcomingEvent = upcoming[0];
 const recentEvents = past.filter((event) => event.date).slice(0, 3);
 const recentBlogs = newestPublished(blogs).slice(0, 3);
+const researchByDate = publications.items.toSorted((a, b) =>
+  b.date.localeCompare(a.date),
+);
 const researchPreviews = [
   {
     title: site.labels.preprints,
-    items: publications.preprints
-      .toSorted((a, b) => b.submittedDate.localeCompare(a.submittedDate))
+    items: researchByDate
+      .filter((item) => item.type === "Preprint")
       .slice(0, 3),
   },
   {
     title: site.labels.publications,
-    items: publications.articles.slice(0, 3),
+    items: researchByDate
+      .filter((item) => item.type === "Publication")
+      .slice(0, 3),
   },
 ];
 const featuredHackathons = achievements.hackathons.slice(0, 3);
@@ -115,7 +120,7 @@ const featuredHackathons = achievements.hackathons.slice(0, 3);
                   {item.title}
                   <Arrow diagonal />
                 </a>
-                <p>{item.description}</p>
+                <p>{item.venue}</p>
               </li>
             ))}
           </ul>

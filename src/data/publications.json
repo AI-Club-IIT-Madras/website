@@ -1,51 +1,140 @@
 {
-  "preprints": [
+  "items": [
     {
       "title": "Generalizable Probes for Detecting Factual Correctness in LLMs",
-      "description": "arXiv preprint",
+      "venue": "arXiv:2611.39659",
+      "description": "Activation probes are a lightweight way to catch LLM hallucinations, but probes trained on one benchmark rarely transfer to others. This work introduces a balanced four-class labelling scheme. Non-linear probes trained only on TriviaQA then generalise zero-shot to HaluEval and PopQA, beating binary end-of-sequence probes in five of six out-of-distribution settings across three instruction-tuned LLMs.",
       "url": "https://arxiv.org/abs/2611.39659",
-      "addedDate": "2026-12-06",
-      "submittedDate": "2026-11-29"
+      "date": "2026-11-29",
+      "image": "/images/research/factual-probes.webp",
+      "imageFit": "contain",
+      "type": "Preprint",
+      "topics": [
+        "Interpretability",
+        "Hallucinations",
+        "LLMs"
+      ],
+      "addedDate": "2026-12-06"
     },
     {
-      "title": "VERITAS: Verification and Explanation of Realness in Images for Transparency in AI Systems",
-      "description": "arXiv preprint",
-      "url": "https://arxiv.org/abs/2507.05146",
-      "addedDate": "2026-10-03",
-      "submittedDate": "2025-07-07"
+      "title": "Is the latent reasoning entangled?",
+      "venue": "AI Club Blog · Aug 14, 2026",
+      "description": "Some ARC-AGI solvers skip chain-of-thought and encode each puzzle's transformation in a latent embedding instead. This post tests whether the logic really lives in that embedding or stays in the model's parameters. It compares three hypotheses: clean separation, a partial hash map and parameter dominance. All results are reproducible.",
+      "url": "https://aiclubiitmadras.substack.com/p/is-the-latent-reasoning-entangled",
+      "date": "2026-08-14",
+      "image": "/images/latent-reasoning-entangled-cover.webp",
+      "imageFit": "cover",
+      "type": "Blog",
+      "topics": [
+        "Reasoning",
+        "ARC-AGI",
+        "Interpretability"
+      ]
     },
     {
-      "title": "Fine-Grained control over Music Generation with Activation Steering",
-      "description": "arXiv preprint",
-      "url": "https://arxiv.org/abs/2506.10225",
-      "addedDate": "2026-10-03",
-      "submittedDate": "2025-06-11"
-    },
-    {
-      "title": "RE-GAINS & EnChAnT: Intelligent Tool Manipulation Systems For Enhanced Query Responses",
-      "description": "arXiv preprint",
-      "url": "https://arxiv.org/abs/2401.15724",
-      "addedDate": "2026-10-03",
-      "submittedDate": "2024-01-28"
-    }
-  ],
-  "articles": [
-    {
-      "title": "Enhancing Financial RAG with Agentic AI and Multi-HyDE: A Novel Approach to Knowledge Retrieval and Hallucination Reduction",
-      "description": "Proceedings of The 10th Workshop on Financial Technology and Natural Language Processing",
-      "url": "https://aclanthology.org/2025.finnlp-2.3/"
+      "title": "Query Management Systems For Large Language Models (LLMS)",
+      "venue": "Indian Patent No. 587461 · The Patent Office, Government of India",
+      "description": "A granted patent, held by IIT Madras, for a query management system for large language models. Club members developed it with Prof. Prabhu Rajagopal. It was filed in March 2025 and granted in April 2026 for a 20-year term.",
+      "url": "https://drive.google.com/file/d/111XMpLDOOjZ-AwlnRem3xKlFiX_Xc3nr/view?usp=sharing",
+      "date": "2026-04-22",
+      "image": "/images/research/llm-query-management-patent.webp",
+      "imageFit": "cover",
+      "type": "Patent",
+      "topics": [
+        "LLMs",
+        "Tool Use"
+      ]
     },
     {
       "title": "Gradient-based regularization for inverse airfoil design",
-      "description": "Research Article, American Institute of Physics (Physics of Fluids 37)",
-      "url": "https://doi.org/10.1063/5.0293320"
-    }
-  ],
-  "patents": [
+      "venue": "Physics of Fluids 37, 117103 (2025) · AIP Publishing",
+      "description": "Deep-learning models that predict airfoil shapes from pressure distributions often output wiggly, kinked surfaces that cannot be built. Adding first- and second-order spatial gradient terms to the loss enforces geometric smoothness while preserving aerodynamics. This cuts geometric error by up to 15.5% and pressure-coefficient error by 13%, and the method generalises to unseen angles of attack and Reynolds numbers.",
+      "url": "https://doi.org/10.1063/5.0293320",
+      "date": "2025-11-03",
+      "image": "/images/research/inverse-airfoil-design.webp",
+      "imageFit": "cover",
+      "type": "Publication",
+      "topics": [
+        "Scientific ML",
+        "Aerodynamics"
+      ]
+    },
     {
-      "title": "Query Management Systems For Large Language Models (LLMS)",
-      "description": "The Patent Office, Government of India",
-      "url": "https://drive.google.com/file/d/111XMpLDOOjZ-AwlnRem3xKlFiX_Xc3nr/view?usp=sharing"
+      "title": "Enhancing Financial RAG with Agentic AI and Multi-HyDE: A Novel Approach to Knowledge Retrieval and Hallucination Reduction",
+      "venue": "FinNLP 2025 · 10th Workshop on Financial Technology and Natural Language Processing",
+      "description": "Financial question-answering needs precise retrieval over regulatory filings, market analyses and multi-year reports. This paper pairs an agentic tool-using LLM with Multi-HyDE, which generates several non-equivalent hypothetical queries to widen retrieval coverage over large financial corpora. The token-efficient pipeline improves accuracy by 11.2% and cuts hallucinations by 15%.",
+      "url": "https://aclanthology.org/2025.finnlp-2.3/",
+      "date": "2025-11",
+      "image": "/images/research/financial-rag-multi-hyde.webp",
+      "imageFit": "contain",
+      "type": "Publication",
+      "topics": [
+        "RAG",
+        "Agents",
+        "Finance"
+      ]
+    },
+    {
+      "title": "Through the Lenses - A Circuit Odyssey",
+      "venue": "AI Club Blog · Oct 26, 2025",
+      "description": "Written for Viveka, the club's project on reducing LLM hallucinations with mechanistic interpretability. Logit Lens can mislead because unembedding vectors vary widely in norm, which lets rare tokens dominate the readout. The post introduces the Normed Lens, which yields fewer nonsensical tokens, and ships a Tuned Lens implementation for TransformerLens.",
+      "url": "https://open.substack.com/pub/aiclubiitmadras/p/through-the-lenses-a-circuit-odyssey?utm_campaign=post&utm_medium=web",
+      "date": "2025-10-26",
+      "image": "/images/through-the-lenses-cover.webp",
+      "imageFit": "cover",
+      "type": "Blog",
+      "topics": [
+        "Interpretability",
+        "Hallucinations"
+      ]
+    },
+    {
+      "title": "VERITAS: Verification and Explanation of Realness in Images for Transparency in AI Systems",
+      "venue": "arXiv:2507.05146",
+      "description": "As GAN and diffusion images get harder to tell apart from real photos, most detectors give a verdict without explaining it. VERITAS detects whether even a small 32×32 image is AI-generated. It also explains why, using artifact localisation with super-resolution and Grad-CAM plus semantic reasoning, and produces human-readable descriptions of the artifacts it finds.",
+      "url": "https://arxiv.org/abs/2507.05146",
+      "date": "2025-07-07",
+      "image": "/images/research/veritas.webp",
+      "imageFit": "contain",
+      "type": "Preprint",
+      "topics": [
+        "Computer Vision",
+        "Explainability",
+        "AI Safety"
+      ],
+      "addedDate": "2026-10-03"
+    },
+    {
+      "title": "Fine-Grained control over Music Generation with Activation Steering",
+      "venue": "arXiv:2506.10225",
+      "description": "Fine-grained genre control for MusicGen, an autoregressive music transformer, through inference-time interventions. Linear probes trained on the residual stream find directions that separate genres, and their weights are used to steer generation. Framing activation steering as a human-controllable interaction shows how interpretable model behaviour can support co-creative music making.",
+      "url": "https://arxiv.org/abs/2506.10225",
+      "date": "2025-06-11",
+      "image": "/images/research/music-activation-steering.webp",
+      "imageFit": "contain",
+      "type": "Preprint",
+      "topics": [
+        "Interpretability",
+        "Audio",
+        "Generative AI"
+      ],
+      "addedDate": "2026-10-03"
+    },
+    {
+      "title": "RE-GAINS & EnChAnT: Intelligent Tool Manipulation Systems For Enhanced Query Responses",
+      "venue": "arXiv:2401.15724",
+      "description": "LLMs often hallucinate or skip steps when invoking and chaining tools. RE-GAINS (built on OpenAI models and Reasoning-via-Planning prompting) and EnChAnT (open source, built with a format enforcer, OpenChat 3.5 and ToolBench's retriever) chain externally described tools from their expected outputs. Both answer complex queries for about $0.01 each.",
+      "url": "https://arxiv.org/abs/2401.15724",
+      "date": "2024-01-28",
+      "image": "/images/research/re-gains-enchant.webp",
+      "imageFit": "contain",
+      "type": "Preprint",
+      "topics": [
+        "LLMs",
+        "Tool Use",
+        "Agents"
+      ],
+      "addedDate": "2026-10-03"
     }
   ]
 }

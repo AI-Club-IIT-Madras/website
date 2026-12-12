@@ -5,40 +5,18 @@ import PublicationCard from "../components/PublicationCard.astro";
 import publications from "../data/publications.json";
 import site from "../data/site.json";
 
-const preprints = publications.preprints.toSorted(
-  (a, b) => b.submittedDate.localeCompare(a.submittedDate),
+const items = publications.items.toSorted((a, b) =>
+  b.date.localeCompare(a.date),
 );
 ---
 
 <Layout title={site.labels.research}>
   <PageHeading title={site.labels.research} />
-  <section class="section shell" id="pre-prints">
-    <h2 class="section-title" data-reveal="left">
-      {site.labels.preprints}
-    </h2>
+  <section class="section shell">
     <div class="publication-list">
-      {preprints.map((item) => (
+      {items.map((item) => (
         <PublicationCard item={item} reveal />
       ))}
     </div>
   </section>
-  {[
-    { id: "patents", title: site.labels.patents, items: publications.patents },
-    {
-      id: "publications",
-      title: site.labels.publications,
-      items: publications.articles,
-    },
-  ].map(({ id, title, items }) => (
-    <section class="section shell" id={id}>
-      <h2 class="section-title" data-reveal="left">
-        {title}
-      </h2>
-      <div class="publication-list">
-        {items.map((item) => (
-          <PublicationCard item={item} reveal />
-        ))}
-      </div>
-    </section>
-  ))}
 </Layout>
